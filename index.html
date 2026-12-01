@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Saif Ali Khan - Cloud and DevOps Engineer portfolio. Explore AWS, Linux, Docker and cloud projects.">
+<title>Saif Ali Khan | Cloud & DevOps Portfolio</title>
+
+<style>
+:root {
+  --bg:#080d18;
+  --panel:#111b2d;
+  --blue:#38bdf8;
+  --purple:#a78bfa;
+  --white:#f8fafc;
+  --muted:#9caec5;
+  --border:rgba(148,163,184,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;line-height:1.7}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1120px;margin:auto}
+header{position:sticky;top:0;z-index:100;background:rgba(8,13,24,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:bold;color:var(--blue)}
+.nav-links{display:flex;gap:25px;list-style:none;color:var(--muted);font-size:14px}
+.nav-links a:hover{color:var(--blue)}
+.menu{display:none;background:none;border:0;color:white;font-size:27px;cursor:pointer}
+.hero{min-height:650px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:400px;height:400px;right:5%;top:20%;background:var(--purple);filter:blur(130px);opacity:.13;border-radius:50%}
+.hero-content{position:relative;max-width:780px;animation:appear 1s ease}
+.tag{display:inline-block;padding:7px 15px;border:1px solid #284b69;border-radius:30px;color:var(--blue);font-size:12px;margin-bottom:25px}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.15;letter-spacing:-2px;margin-bottom:22px}
+.gradient{background:linear-gradient(90deg,var(--blue),var(--purple));background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{font-size:17px;color:var(--muted);max-width:650px;margin-bottom:30px}
+.typing{color:var(--blue);border-right:2px solid var(--blue)}
+.buttons{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:12px 23px;border-radius:8px;border:1px solid var(--border);font-weight:bold;display:inline-block;transition:.3s}
+.btn-primary{background:var(--blue);color:#07111e}
+.btn:hover{transform:translateY(-4px)}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+section{padding:85px 0}
+.heading{font-size:35px;margin-bottom:10px}
+.subtitle{color:var(--muted);margin-bottom:35px}
+.accent{color:var(--blue)}
+.grid{display:grid;gap:20px}
+.about-grid{grid-template-columns:1.3fr 1fr}
+.card{background:var(--panel);border:1px solid var(--border);padding:27px;border-radius:15px;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:var(--blue)}
+.card p{color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.stat strong{font-size:25px;color:var(--blue);display:block}
+.skills-grid{grid-template-columns:repeat(4,1fr)}
+.skill{text-align:center;background:var(--panel);border:1px solid var(--border);padding:22px 12px;border-radius:12px;transition:.3s}
+.skill:hover{transform:translateY(-6px);border-color:var(--blue)}
+.skill span{font-size:32px;display:block;margin-bottom:10px}
+.skill p{font-size:12px;color:var(--muted)}
+.projects-grid{grid-template-columns:repeat(2,1fr)}
+.project-icon{font-size:32px}
+.project h3{margin:12px 0}
+.project p{font-size:14px;color:var(--muted)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tags span{font-size:11px;color:var(--blue);background:#142c40;padding:5px 10px;border-radius:20px}
+.timeline{border-left:2px solid var(--blue);padding-left:25px;display:grid;gap:27px}
+.timeline-item{position:relative}
+.timeline-item:before{content:"";position:absolute;width:11px;height:11px;background:var(--blue);border-radius:50%;left:-32px;top:8px}
+.timeline-item p{color:var(--muted)}
+.contact{text-align:center;background:linear-gradient(135deg,#14243c,#18253d);border:1px solid var(--border);border-radius:20px;padding:55px 20px}
+.contact p{color:var(--muted);max-width:600px;margin:15px auto 25px}
+footer{text-align:center;border-top:1px solid var(--border);padding:25px;color:var(--muted);font-size:13px}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){
+.menu{display:block}
+.nav-links{display:none;position:absolute;top:76px;left:0;width:100%;padding:25px;background:#101a2c;flex-direction:column;gap:18px}
+.nav-links.open{display:flex}
+.about-grid,.projects-grid{grid-template-columns:1fr}
+.skills-grid{grid-template-columns:repeat(2,1fr)}
+.hero{min-height:570px}
+section{padding:65px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="container">
+<a href="#home" class="logo">SAIF.dev</a>
+<button class="menu" id="menu" aria-label="Open navigation">☰</button>
+<ul class="nav-links" id="links">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="container hero-content">
+<span class="tag">CLOUD • DEVOPS • AUTOMATION</span>
+<h1>Hello, I'm<br><span class="gradient">Saif Ali Khan</span></h1>
+<h2 style="font-size:25px;margin-bottom:18px">
+Aspiring <span class="typing" id="typing">DevOps Engineer</span>
+</h2>
+<p>
+MCA graduate passionate about Cloud Computing, DevOps and automation.
+I enjoy building infrastructure, deploying applications and exploring
+modern technologies that power reliable digital systems.
+</p>
+<div class="buttons">
+<a href="#projects" class="btn btn-primary">Explore My Projects →</a>
+<a href="https://www.linkedin.com/in/saif-ali-khan-mr-85ba901a0/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn Profile</a>
+</div>
+</div>
+</section>
+
+<section id="about" class="reveal">
+<div class="container">
+<h2 class="heading">About <span class="accent">Me</span></h2>
+<p class="subtitle">My professional journey and technical interests.</p>
+<div class="grid about-grid">
+<div class="card">
+<h3>Who I Am</h3><br>
+<p>
+I am a Master of Computer Applications graduate with practical
+learning experience in Cloud and DevOps technologies.
+<br><br>
+I have worked with Linux, AWS, Git, GitHub and Docker through
+hands-on assignments and deployment exercises.
+<br><br>
+I am focused on developing my skills in infrastructure
+automation, cloud computing, CI/CD and container orchestration.
+</p>
+</div>
+<div class="stats">
+<div class="card stat"><strong>2025</strong><p>MCA Graduation</p></div>
+<div class="card stat"><strong>AWS</strong><p>Cloud Practice</p></div>
+<div class="card stat"><strong>Linux</strong><p>Administration</p></div>
+<div class="card stat"><strong>Docker</strong><p>Container Labs</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="skills" class="reveal">
+<div class="container">
+<h2 class="heading">Technical <span class="accent">Skills</span></h2>
+<p class="subtitle">Tools and technologies I have practised or am currently learning.</p>
+<div class="grid skills-grid">
+<div class="skill"><span>☁️</span><h3>AWS</h3><p>EC2, S3, IAM, VPC</p></div>
+<div class="skill"><span>🐧</span><h3>Linux</h3><p>Ubuntu, Shell Commands</p></div>
+<div class="skill"><span>🐳</span><h3>Docker</h3><p>Images, Containers, Volumes</p></div>
+<div class="skill"><span>🔀</span><h3>Git</h3><p>Git and GitHub</p></div>
+<div class="skill"><span>⚙️</span><h3>Jenkins</h3><p>CI/CD Learning</p></div>
+<div class="skill"><span>☸️</span><h3>Kubernetes</h3><p>Orchestration Learning</p></div>
+<div class="skill"><span>🏗️</span><h3>Terraform</h3><p>Infrastructure as Code</p></div>
+<div class="skill"><span>💻</span><h3>Python</h3><p>Programming Fundamentals</p></div>
+</div>
+</div>
+</section>
+
+<section id="projects" class="reveal">
+<div class="container">
+<h2 class="heading">Featured <span class="accent">Projects</span></h2>
+<p class="subtitle">Hands-on projects and practical experience.</p>
+<div class="grid projects-grid">
+<div class="card project">
+<div class="project-icon">☁️</div>
+<h3>AWS EC2 Website Deployment</h3>
+<p>
+Launched an Ubuntu EC2 instance, configured network security,
+installed Apache Web Server and deployed a responsive portfolio
+website accessible through a public IPv4 address.
+</p>
+<div class="tags"><span>AWS EC2</span><span>Ubuntu</span><span>Apache</span><span>HTML/CSS</span></div>
+</div>
+<div class="card project">
+<div class="project-icon">🐳</div>
+<h3>Docker Practical Labs</h3>
+<p>
+Practised container creation, image management, port mapping,
+bind mounts, named volumes and Docker networking.
+</p>
+<div class="tags"><span>Docker</span><span>Linux</span><span>Networking</span></div>
+</div>
+<div class="card project">
+<div class="project-icon">🔧</div>
+<h3>Linux Administration</h3>
+<p>
+Practised Linux commands, file permissions, package management,
+services and server administration.
+</p>
+<div class="tags"><span>Ubuntu</span><span>Linux</span><span>Bash</span></div>
+</div>
+<div class="card project">
+<div class="project-icon">🔀</div>
+<h3>Git and GitHub Practice</h3>
+<p>
+Practised version control, repositories, branching,
+merging and source code management.
+</p>
+<div class="tags"><span>Git</span><span>GitHub</span><span>Version Control</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="education" class="reveal">
+<div class="container">
+<h2 class="heading">Education & <span class="accent">Training</span></h2>
+<p class="subtitle">My academic and technical learning background.</p>
+<div class="timeline">
+<div class="timeline-item">
+<h3>Master of Computer Applications (MCA)</h3>
+<p>Bapuji Institute of Engineering and Technology, Davangere | 2025</p>
+</div>
+<div class="timeline-item">
+<h3>Cloud and DevOps Practical Training</h3>
+<p>Hands-on learning in AWS, Linux, Git, Docker and cloud infrastructure.</p>
+</div>
+<div class="timeline-item">
+<h3>SOC Analyst Training</h3>
+<p>Hands-on cybersecurity training and security operations tools.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="reveal">
+<div class="container">
+<div class="contact">
+<h2 class="heading">Let's <span class="accent">Connect</span></h2>
+<p>
+Interested in DevOps, Cloud Computing and infrastructure opportunities?
+Connect with me through my professional profiles.
+</p>
+<div class="buttons" style="justify-content:center">
+<a class="btn btn-primary" href="https://www.linkedin.com/in/saif-ali-khan-mr-85ba901a0/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+<a class="btn btn-outline" href="https://github.com/saifali11625" target="_blank" rel="noopener">Visit GitHub</a>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>© <span id="year"></span> Saif Ali Khan | Cloud & DevOps Portfolio</p>
+<p>Hosted on AWS EC2 | Powered by Apache</p>
+</footer>
+
+<script>
+// Automatic copyright year
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Animated professional role
+const roles = ["DevOps Engineer","Cloud Enthusiast","Linux Learner","Automation Enthusiast"];
+let role = 0, character = 0, deleting = false;
+const typing = document.getElementById("typing");
+
+function animateTyping(){
+  const word = roles[role];
+  typing.textContent = deleting
+    ? word.substring(0,character--)
+    : word.substring(0,character++);
+
+  let delay = deleting ? 55 : 100;
+
+  if(!deleting && character > word.length){
+    deleting = true;
+    delay = 1300;
+  } else if(deleting && character < 0){
+    deleting = false;
+    character = 0;
+    role = (role+1)%roles.length;
+    delay = 350;
+  }
+  setTimeout(animateTyping,delay);
+}
+animateTyping();
+
+// Mobile navigation
+const menu = document.getElementById("menu");
+const links = document.getElementById("links");
+
+menu.addEventListener("click",()=>{
+  links.classList.toggle("open");
+  menu.textContent = links.classList.contains("open") ? "×" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    links.classList.remove("open");
+    menu.textContent = "☰";
+  });
+});
+
+// Scroll animations
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(section=>{
+  observer.observe(section);
+});
+</script>
+
+</body>
+</html>
+
